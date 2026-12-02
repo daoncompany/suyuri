@@ -149,7 +149,7 @@ const buildNoodle = () => {
   const ey = (cta.t + cta.b) / 2, turnY = ey - 90
   let d = `M${x} ${y0} C${x - 40} ${y0 + h * .5} ${X} ${y0 + h * .3} ${X} ${y1}`
   // 불투명 구간(재료·비용) 안에서는 꼬임이 가려지므로 그 아래로 미룸
-  const solid = $$('.ing-sec, .cost-sec').map(rel)
+  const solid = $$('.ing-sec, .cost-sec, .top-sec').map(rel)
   const gap = innerHeight * 1.3, R = mob ? 5 : 7, D = mob ? 12 : 17
   let y = y1 + gap * .6, n = 0
   while (y < turnY - 200) {

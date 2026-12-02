@@ -6,22 +6,26 @@
   --seal:#C4261D;     /* 상담 버튼에만 */
   --scallion:#4F7A35; /* 0원·지원 항목 */
   --line:#D9C9A0;
-  --serif:'Hahmlet',serif;
+  --serif:var(--sans); /* 제목·숫자: 두꺼운 고딕(Pretendard 800) */
   --sans:'Pretendard',-apple-system,sans-serif;
   --gut:24px;
   --gap:80px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{background:var(--noodle);color:var(--soy);font:16px/1.65 var(--sans);word-break:keep-all;overflow-x:hidden}
+body{background:var(--noodle);color:var(--soy);font:17px/1.65 var(--sans);word-break:keep-all;overflow-x:hidden}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
-h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.025em;line-height:1.25}
-h2{font-size:28px;margin-bottom:12px}
-h3{font-size:19px;font-weight:600;line-height:1.4}
+h1,h2{font-family:var(--serif);font-weight:800;letter-spacing:-.035em;line-height:1.22}
+h2{font-size:34px;margin-bottom:14px}
+h3{font-size:20px;font-weight:800;line-height:1.4}
+/* 강약: 핵심어는 빨강·최대 굵기, 보조 글은 작고 흐리게 */
+.hl{font-style:normal;color:var(--seal)}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.04em;color:var(--soy-60);margin-bottom:10px}
+.ico{width:1.15em;height:1.15em;margin-right:8px;flex:none;vertical-align:-.18em}
 .wrap{max-width:1120px;margin:0 auto;padding:0 var(--gut)}
 .sec{padding:var(--gap) 0}
-.lead{color:var(--soy-60);margin-bottom:32px}
+.lead{color:var(--soy-60);font-size:16px;margin-bottom:32px}
 .src{font-size:12.5px;color:var(--soy-60);margin-top:16px}
 
 /* 국물색 바탕 위 보조 글자는 더 진하게 (대비 4.5:1 이상) */
@@ -49,11 +53,10 @@ h3{font-size:19px;font-weight:600;line-height:1.4}
 /* 첫 화면 */
 .hero{position:relative;padding:36px 0 56px}
 .hero-in{display:grid;gap:8px}
-.hero h1{font-size:30px;margin-bottom:14px}
+.hero h1{font-size:32px;margin-bottom:14px}
 .hero h1 span{display:block}
 .hero-txt p{color:var(--soy-60);font-size:16.5px}
 .hero-btns{display:grid;gap:12px;margin-top:28px}
-.hero-btns .line{display:none}
 .bowl{position:relative;margin:56px -16px 0;z-index:1}
 .bowl img{animation:float 5s ease-in-out infinite}
 .steam{position:absolute;left:50%;bottom:66%;width:46%;transform:translateX(-50%);overflow:visible}
@@ -69,6 +72,7 @@ main{position:relative;z-index:0}
 /* 첫 화면 글자 올라오기 */
 .rise span{animation:rise .9s cubic-bezier(.2,.7,.1,1) both}
 .rise span:nth-child(2){animation-delay:.15s}
+.rise span:nth-child(3){animation-delay:.3s}
 .rise-p{animation:rise .9s .3s cubic-bezier(.2,.7,.1,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}}
 
@@ -87,16 +91,16 @@ main{position:relative;z-index:0}
 .promo-sec{padding-bottom:0}
 .promo{background:var(--broth);border-radius:6px;padding:28px 24px;display:grid;gap:18px}
 .amt{font-family:var(--serif);font-weight:500;font-size:18px;line-height:1.3}
-.amt b{display:block;white-space:nowrap;font-weight:700;font-size:34px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.promo ul{list-style:none;display:grid;gap:8px;font-size:17px;font-weight:500}
+.amt b{display:block;white-space:nowrap;font-weight:800;font-size:40px;color:var(--seal);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.promo ul{list-style:none;display:grid;gap:8px;font-size:19px;font-weight:800}
 .promo li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--seal);margin-right:10px;vertical-align:middle}
 .tiny{font-size:12.5px;color:var(--soy-60)}
 
 /* 다점포 */
 .multi{list-style:none;border-top:1px solid var(--soy);margin-bottom:56px}
 .multi li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
-.multi b{font-family:var(--serif);font-weight:500;font-size:18px}
-.multi span{font-size:14px;color:var(--soy-60);flex:none}
+.multi b{font-family:var(--serif);font-weight:800;font-size:20px}
+.multi span{font-size:15px;font-weight:800;color:var(--seal);flex:none}
 .split{display:grid;gap:28px}
 .split-txt h3{margin-bottom:6px}
 .split-txt p{color:var(--soy-60);margin-bottom:24px}
@@ -112,14 +116,14 @@ main{position:relative;z-index:0}
 /* 매출 */
 .sales-sec{background:#fff6;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .odo-box{padding:20px 0 24px;border-bottom:2px solid var(--soy)}
-.odo-label{font-size:15px;font-weight:600}
-.odo{display:flex;align-items:flex-start;font-family:var(--serif);font-weight:700;font-size:34px;line-height:1.2;height:1.2em;overflow:hidden;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.odo-label{font-size:14px;font-weight:700;color:var(--soy-60)}
+.odo{display:flex;align-items:flex-start;font-family:var(--serif);font-weight:800;font-size:37px;color:var(--seal);line-height:1.2;height:1.2em;overflow:hidden;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .odo .d{display:flex;flex-direction:column;transition:transform 2.2s cubic-bezier(.2,.7,.1,1)}
 .odo .d span{height:1.2em}
 .odo .unit{font-size:.6em;margin-left:4px;line-height:1.2;align-self:flex-end}
 .sale{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
-.sale span{font-size:15px}
-.sale b{font-family:var(--serif);font-weight:500;font-size:20px;font-variant-numeric:tabular-nums}
+.sale span{font-size:16px;font-weight:700}
+.sale b{font-family:var(--serif);font-weight:800;font-size:21px;font-variant-numeric:tabular-nums}
 
 /* 재료 (어두운 구간) */
 .ing-sec{background:var(--soy);color:var(--noodle)}
@@ -128,7 +132,7 @@ main{position:relative;z-index:0}
 .ing-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 14px}
 .ing-grid img{border-radius:6px;aspect-ratio:1;object-fit:cover;margin-bottom:10px}
 .ing-grid figcaption{font-size:13.5px;color:#CDBDA8;line-height:1.5}
-.ing-grid b{display:block;font-family:var(--serif);font-weight:500;font-size:18px;color:#fff;margin-bottom:2px}
+.ing-grid b{display:block;font-family:var(--serif);font-weight:800;font-size:20px;color:#fff;margin-bottom:2px}
 /* 제자리 tada: 화면에 들어오면 하나씩 흔들리며 등장 */
 .js .tada{opacity:0}
 .js .tada.in{animation:tada 1s cubic-bezier(.3,.6,.4,1) both;animation-delay:calc(var(--i,0) * .18s)}
@@ -148,8 +152,8 @@ main{position:relative;z-index:0}
 /* 수익 구조 */
 .profit{display:grid;gap:32px}
 .profit-big{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;border-top:2px solid var(--soy);padding-top:16px}
-.profit-big span{font-weight:600;font-size:15px;width:100%}
-.profit-big b{font-family:var(--serif);font-weight:700;font-size:44px;letter-spacing:-.02em}
+.profit-big span{font-weight:700;font-size:14px;color:var(--soy-60);width:100%}
+.profit-big b{font-family:var(--serif);font-weight:800;font-size:54px;color:var(--seal);letter-spacing:-.02em}
 .beat{display:inline-block;transform-origin:left center;animation:beat 2s ease-in-out infinite}
 @keyframes beat{0%,40%,100%{transform:scale(1)}12%{transform:scale(1.07)}24%{transform:scale(1)}32%{transform:scale(1.04)}}
 /* 펄스: 버튼 둘레로 퍼지는 고리 */
@@ -172,12 +176,12 @@ main{position:relative;z-index:0}
 
 /* 메뉴 */
 .menu-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:28px}
-.menu-pick figure{text-align:center;font-family:var(--serif);font-size:15px}
+.menu-pick figure{text-align:center;font-family:var(--serif);font-weight:800;font-size:16px}
 .menu-pick img{width:100%;aspect-ratio:700/512;object-fit:contain;object-position:center bottom;margin-bottom:4px}
 .menu-pick figure:nth-child(3) img{transform:scale(.9);transform-origin:center bottom}
 .menu-list{border-top:1px solid var(--soy)}
 .menu-list div{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.menu-list dt{font-weight:700}
+.menu-list dt{font-weight:800}
 .menu-list dd{color:var(--soy-60);font-size:15px}
 
 /* 손님 리뷰: 두 줄을 손가락으로 함께 넘김 */
@@ -196,13 +200,13 @@ main{position:relative;z-index:0}
 /* 가로선이 순서대로 빨갛고 1px 굵게 → 원래대로 */
 .easy li::after{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--seal);opacity:0;animation:lineflash 4s infinite;animation-delay:calc(var(--i,0) * 1s)}
 @keyframes lineflash{0%,100%{opacity:0}6%,20%{opacity:1}30%{opacity:0}}
-.easy b{display:block;font-size:18px;color:var(--soy)}
+.easy b{display:block;font-size:20px;font-weight:800;color:var(--soy)}
 
 /* 본사 지원 */
 .support{list-style:none;display:grid;gap:0;border-top:1px solid var(--soy)}
 .support li{padding:16px 0 16px 28px;border-bottom:1px solid var(--line);color:var(--soy-60);position:relative}
 .support li::before{content:"";position:absolute;left:4px;top:24px;width:10px;height:6px;border-left:2px solid var(--scallion);border-bottom:2px solid var(--scallion);transform:rotate(-45deg)}
-.support b{display:block;color:var(--soy);font-size:17px}
+.support b{display:block;color:var(--soy);font-size:19px;font-weight:800}
 
 /* 점주 인터뷰 */
 .voice{display:grid;gap:8px}
@@ -238,7 +242,7 @@ main{position:relative;z-index:0}
 .why th{font-size:13.5px}
 .why td{vertical-align:top;font-size:15px}
 .why td:first-child{color:var(--soy-60);padding-right:12px}
-.why td:last-child{font-weight:600;text-align:right}
+.why td:last-child{font-weight:800;text-align:right}
 .consult-cta{display:grid;gap:10px}
 .consult-note{text-align:center}
 .consult-cta .btn{height:58px;font-size:18px}
@@ -258,18 +262,19 @@ main{position:relative;z-index:0}
 /* 8단계가 하나씩 순서대로 빨갛게 → 원래대로 */
 @keyframes stepflash{0%,100%{border-color:var(--line);background:var(--noodle);color:var(--soy)}3%,10%{border-color:var(--seal);background:var(--seal);color:#fff}14%{border-color:var(--line);background:var(--noodle);color:var(--soy)}}
 .steps li::after{content:"";position:absolute;left:0;right:0;top:-2px;height:3px;background:var(--seal);opacity:0;display:none;animation:lineflash 8s infinite;animation-delay:calc(var(--i,0) * 1s)}
-.steps b{display:block;font-size:18px;color:var(--soy);margin-bottom:2px}
+.steps b{display:block;font-size:20px;font-weight:800;color:var(--soy);margin-bottom:2px}
 
 /* 비용 */
 .cost-sec{background:var(--broth)}
 .cost{display:grid;gap:12px}
 .cost .lead{margin-bottom:6px}
-.note{font-size:14.5px;color:var(--scallion);font-weight:600}
+.note{font-size:15px;color:var(--scallion);font-weight:800}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:20px}
 th,td{padding:13px 2px;border-bottom:1px solid #CDB77E;text-align:left}
 th{font-weight:500;color:var(--soy-60);font-size:13.5px}
 td:last-child,th:last-child{text-align:right}
-tfoot td{border-bottom:2px solid var(--soy);font-family:var(--serif);font-weight:700;font-size:22px;padding-top:16px}
+tfoot td{border-bottom:2px solid var(--soy);font-family:var(--serif);font-weight:800;font-size:24px;padding-top:16px}
+tfoot td:last-child{color:var(--seal)}
 .zero{color:var(--scallion);font-weight:700}
 
 /* 폼 */
@@ -305,32 +310,67 @@ tfoot td{border-bottom:2px solid var(--soy);font-family:var(--serif);font-weight
 .dock.on{transform:none}
 .dock .btn{height:50px;font-size:16px;padding:0}
 
+/* 매출 흐르는 카드 */
+.sale-flow{overflow:hidden;margin-top:28px}
+.sc{flex:none;margin-right:10px;padding:14px 18px;border-radius:6px;background:var(--soy);color:var(--noodle);white-space:nowrap}
+.sc span{display:block;font-size:13px;font-weight:700;color:#CDBDA8}
+.sc b{font-family:var(--serif);font-weight:800;font-size:19px;font-variant-numeric:tabular-nums}
+
+/* 평균 vs 고매출 */
+.top-sec{background:var(--soy);color:var(--noodle);--soy-60:#CDBDA8;--line:#5A4636}
+.top-sec .bar i{color:var(--soy)}
+.top-sec .bar i.me{background:var(--seal);color:#fff}
+.top-sec th,.top-sec td{border-color:#5A4636}
+.top-sec tfoot td{border-color:var(--noodle)}
+.top-sec tfoot td:last-child,.top-sec .hl,.ing-sec .hl{color:#FF6B5E}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vs div{padding:16px;border-radius:6px;border:1px solid #5A4636}
+.vs span{display:block;font-size:13px;font-weight:700;color:#CDBDA8}
+.vs b{display:block;font-family:var(--serif);font-weight:800;font-size:22px;margin:2px 0;white-space:nowrap}
+.vs em{font-style:normal;font-size:14px;font-weight:700;color:#CDBDA8}
+.vs .me{background:var(--seal);border-color:var(--seal)}
+.vs .me span,.vs .me em{color:#fff}
+.vs .me b{font-size:24px;color:#fff}
+
+/* 다점포 요약 */
+.multi-sum{font-size:18px;font-weight:700;margin-bottom:20px}
+.multi-sum b{font-family:var(--serif);font-weight:800;font-size:44px;color:var(--seal);line-height:1;margin:0 2px}
+
+/* 창업 비용 3칸 */
+.ctable td:nth-child(2),.ctable th:nth-child(2){text-align:right;white-space:nowrap;padding-right:10px}
+.ctable td:first-child{font-weight:700;white-space:nowrap}
+.ctable td:nth-child(3){font-size:12.5px;line-height:1.45;color:var(--soy-60)}
+.ctable tfoot td{font-size:24px}
+.cost-foot{list-style:none;margin-top:14px;font-size:12px;line-height:1.6;color:var(--soy-60)}
+.cost-foot li::before{content:"※ "}
+
 /* PC */
 @media (min-width:768px){
   :root{--gap:128px;--gut:40px}
-  body{font-size:18px}
-  h2{font-size:36px;margin-bottom:16px}
-  h3{font-size:22px}
+  body{font-size:19px}
+  h2{font-size:48px;margin-bottom:18px}
+  h3{font-size:24px}
+  .lead{font-size:18px}
+  .kicker{font-size:16px}
   .hd{height:72px}
   .hd-logo img{height:32px}
   .hd-tel,.hd-nav .btn{display:inline-flex}
   .hero{padding-top:72px}
-  .hero h1{font-size:40px}
+  .hero h1{font-size:48px}
   .bowl{max-width:560px;margin-left:auto;margin-right:auto}
   .hero-txt p{font-size:19px}
   .hero-btns{display:flex}
-  .hero-btns .line{display:inline-flex}
   .promo{padding:40px 48px}
-  .amt b{font-size:56px}
+  .amt b{font-size:64px}
   .multi li{padding:20px 0}
-  .multi b{font-size:22px}
+  .multi b{font-size:24px}
   .split{grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
-  .odo{font-size:64px}
+  .odo{font-size:76px}
   .sales{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
-  .sale b{font-size:24px}
+  .sale b{font-size:26px}
   .ing-grid{grid-template-columns:repeat(4,1fr);gap:20px}
   .profit{grid-template-columns:1fr 1.3fr;gap:64px;align-items:start}
-  .profit-big b{font-size:64px}
+  .profit-big b{font-size:80px}
   .ways{display:grid;grid-template-columns:auto 1fr;gap:4px 32px;align-items:center;padding:32px 40px}
   .ways ul{grid-row:span 2;order:2;margin:0}
   .menu-pick{gap:24px;max-width:900px}
@@ -361,12 +401,18 @@ tfoot td{border-bottom:2px solid var(--soy);font-family:var(--serif);font-weight
   .form .btn{width:auto;justify-self:start;padding:0 48px}
   .ft{padding-bottom:56px}
   .dock{display:none}
+  .vs b{font-size:30px}
+  .vs .me b{font-size:34px}
+  .multi-sum{font-size:22px}
+  .multi-sum b{font-size:64px}
+  .ctable td:nth-child(3){font-size:14px}
+  .sc b{font-size:22px}
 }
 
 /* 넓은 PC(1024~): 첫 화면 두 칸, 프로모션 가로, 4칸 */
 @media (min-width:1024px){
   .hero-in{grid-template-columns:1.15fr 1fr;align-items:center;gap:40px}
-  .hero h1{font-size:clamp(38px,3.8vw,48px)}
+  .hero h1{font-size:clamp(44px,4.4vw,58px)}
   .bowl{max-width:none;margin:40px 0 0}
   .promo{grid-template-columns:auto 1fr;gap:24px 64px;align-items:center}
   .promo .tiny{grid-column:2}

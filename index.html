@@ -12,20 +12,21 @@
 <meta property="og:image" content="img/udon-top.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261126c">
+<link rel="stylesheet" href="css/style.css?v=20261202b">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+  <symbol id="i-kakao" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.5 2 10.9c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.3-2.8c.5.1.9.1 1.4.1 5.5 0 10-3.5 10-7.9S17.5 3 12 3z"/></symbol>
+</svg>
 
 <header class="hd">
   <a href="#top" class="hd-logo"><img src="img/logo.svg" alt="수유리우동집" width="476" height="99"></a>
   <nav class="hd-nav">
-    <a href="tel:02-900-8805" class="hd-tel">02-900-8805</a>
-    <a href="#consult" class="btn primary sm js-kakao">카카오톡 상담하기</a>
+    <a href="tel:02-900-8805" class="hd-tel"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>02-900-8805</a>
+    <a href="#consult" class="btn primary sm js-kakao"><svg class="ico" aria-hidden="true"><use href="#i-kakao"/></svg>카카오톡 상담하기</a>
   </nav>
 </header>
 
@@ -37,11 +38,11 @@
   <section class="hero">
     <div class="wrap hero-in">
       <div class="hero-txt">
-        <h1 class="rise"><span>1984년부터 끓여온 육수,</span><span>이제 사장님 가게에서</span></h1>
+        <h1 class="rise"><span><em class="hl">1984년</em>부터</span><span>끓여온 육수,</span><span>이제 사장님 가게에서</span></h1>
         <p class="rise-p">직영점과 다점포 점주가 검증한 운영 방식으로 시작하세요.</p>
         <div class="hero-btns">
-          <a href="#consult" class="btn primary js-kakao">카카오톡 상담하기</a>
-          <a href="tel:02-900-8805" class="btn line">02-900-8805 전화</a>
+          <a href="#consult" class="btn primary js-kakao"><svg class="ico" aria-hidden="true"><use href="#i-kakao"/></svg>카카오톡 상담하기</a>
+          <a href="tel:02-900-8805" class="btn line"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>02-900-8805 전화</a>
         </div>
       </div>
       <div class="bowl">
@@ -76,7 +77,7 @@
   <!-- 브랜드 이야기 -->
   <section class="sec story">
     <div class="wrap story-in">
-      <h2>물과 소금이 만나<br>한 그릇의 맛이 됩니다</h2>
+      <h2>물과 소금이 만나<br><em class="hl">한 그릇의 맛</em>이 됩니다</h2>
       <div>
         <p>수유리우동집의 법인 이름은 '물과소금'입니다. 본사는 물처럼 든든한 기반이 되고, 가맹점은 소금처럼 현장에서 브랜드의 맛을 더합니다.</p>
         <p>역할은 다르지만 함께할 때 하나의 맛이 됩니다. 본사와 가맹점이 서로의 동반자로 오래 함께 성장하는 것, 그것이 수유리우동집의 목표입니다.</p>
@@ -87,9 +88,11 @@
   <!-- 매출 -->
   <section class="sec sales-sec">
     <div class="wrap">
-      <h2>실제 매장 연매출</h2>
+      <p class="kicker">숫자로 증명합니다</p>
+      <h2>실제 매장 <em class="hl">연매출</em></h2>
+      <p class="lead">2025년 한 해 동안 실제로 기록한 매출입니다.</p>
       <div class="odo-box">
-        <span class="odo-label">본점</span>
+        <span class="odo-label">본점 · 2025년 연매출</span>
         <div class="odo" data-value="1,272,519,842" aria-label="1,272,519,842원"></div>
       </div>
       <div class="sales">
@@ -98,7 +101,27 @@
         <div class="sale"><span>상계점</span><b>955,995,994원</b></div>
         <div class="sale"><span>창동점</span><b>928,493,979원</b></div>
         <div class="sale"><span>노원역점</span><b>742,196,448원</b></div>
+        <div class="sale"><span>강북구청점</span><b>699,086,064원</b></div>
       </div>
+    </div>
+    <div class="sale-flow" aria-label="그 밖의 매장 2025년 연매출">
+      <div class="loop" data-speed="45">
+        <div class="sc"><span>회룡직영점</span><b>646,978,188원</b></div>
+        <div class="sc"><span>남대문점</span><b>596,911,972원</b></div>
+        <div class="sc"><span>쌍문점</span><b>574,044,154원</b></div>
+        <div class="sc"><span>별내별가람역점</span><b>566,823,642원</b></div>
+        <div class="sc"><span>연신내역점</span><b>541,328,540원</b></div>
+        <div class="sc"><span>면목시장점</span><b>538,727,127원</b></div>
+        <div class="sc"><span>호평점</span><b>538,603,366원</b></div>
+        <div class="sc"><span>강동점</span><b>535,915,391원</b></div>
+        <div class="sc"><span>의정부로데오점</span><b>520,565,716원</b></div>
+        <div class="sc"><span>봉선점</span><b>507,270,437원</b></div>
+        <div class="sc"><span>덕정점</span><b>478,537,038원</b></div>
+        <div class="sc"><span>신시가지직영점</span><b>456,938,139원</b></div>
+        <div class="sc"><span>계림점</span><b>443,478,973원</b></div>
+      </div>
+    </div>
+    <div class="wrap">
       <p class="src">2025년 연매출 · 창업 사이트 공개 자료 기준 · 매장마다 다를 수 있습니다</p>
     </div>
   </section>
@@ -107,7 +130,8 @@
   <section class="sec">
     <div class="wrap profit">
       <div>
-        <h2>평균 매장의<br>한 달 수익 구조</h2>
+        <p class="kicker">눈속임 없는 솔직한 수익률</p>
+        <h2>평균 매장의<br>한 달 <em class="hl">수익 구조</em></h2>
         <p class="lead">13평 평균 매장 기준, 매출에서 비용을 빼고 남는 돈을 그대로 보여 드립니다.</p>
         <div class="profit-big"><span>월 수익</span><b class="beat">530만 원</b><em>매출의 20%</em></div>
       </div>
@@ -131,11 +155,45 @@
     </div>
   </section>
 
+  <!-- 고매출 매장 지표 -->
+  <section class="sec top-sec">
+    <div class="wrap profit">
+      <div>
+        <p class="kicker">고매출 매장 지표</p>
+        <h2>잘되는 매장은<br>한 달 <em class="hl">1,350만 원</em>을 남깁니다</h2>
+        <p class="lead">같은 13평이라도 매출이 오르면 수익률이 함께 오릅니다.</p>
+        <div class="vs">
+          <div><span>평균 매장</span><b>월 530만 원</b><em>수익률 20%</em></div>
+          <div class="me"><span>고매출 매장</span><b>월 1,350만 원</b><em>수익률 27%</em></div>
+        </div>
+      </div>
+      <div>
+        <div class="bar" role="img" aria-label="월매출 5,000만 원 중 원재료비 38%, 인건비 17%, 임대료 8%, 기타 10%, 수익 27%">
+          <i style="--w:38%">원재료</i><i style="--w:17%">인건비</i><i style="--w:8%">임대</i><i style="--w:10%">기타</i><i class="me" style="--w:27%">수익</i>
+        </div>
+        <table class="ptable">
+          <thead><tr><th>항목</th><th>금액</th><th>비율</th></tr></thead>
+          <tbody>
+            <tr><td>월매출</td><td>5,000만 원</td><td>100%</td></tr>
+            <tr><td>원재료비</td><td>1,900만 원</td><td>38%</td></tr>
+            <tr><td>인건비</td><td>850만 원</td><td>17%</td></tr>
+            <tr><td>임대료</td><td>400만 원</td><td>8%</td></tr>
+            <tr><td>기타</td><td>500만 원</td><td>10%</td></tr>
+          </tbody>
+          <tfoot><tr><td>월 수익</td><td>1,350만 원</td><td>27%</td></tr></tfoot>
+        </table>
+        <p class="src">창업 사이트 공개 자료(고매출 매장, 13평) 기준 · 실제 수익은 운영 방식과 상권에 따라 다릅니다</p>
+      </div>
+    </div>
+  </section>
+
   <!-- 검증된 구조 -->
   <section class="sec">
     <div class="wrap">
-      <h2>한 매장이 잘되면<br>두 번째 매장을 냅니다</h2>
-      <p class="lead">수유리우동집에는 여러 매장을 함께 운영하는 점주가 많습니다.</p>
+      <p class="kicker">브랜드의 신뢰를 검증하는 다점포 운영</p>
+      <h2>한 매장이 잘되면<br><em class="hl">두 번째 매장</em>을 냅니다</h2>
+      <p class="lead">다점포 매장이 많다는 것, 그 자체가 수유리우동집의 경쟁력입니다.</p>
+      <div class="multi-sum">아래 사례만 <b>13</b>개 매장이 다점포로 운영됩니다</div>
       <ul class="multi">
         <li><b>노원 · 상계 · 은행사거리 · 창동</b><span>4개 매장</span></li>
         <li><b>광주 동천 · 서구청 · 일곡</b><span>3개 매장</span></li>
@@ -166,7 +224,7 @@
   <section class="ing-sec" id="ing">
     <div class="wrap">
       <div class="ing-head">
-        <h2>편하지만,<br>정성은 그대로</h2>
+        <h2>편하지만,<br><em class="hl">정성은 그대로</em></h2>
         <p>액상 육수 대신 원물을 로스팅한 육수팩. 매장에서 우려낸 맛을 편하게 냅니다.</p>
       </div>
       <div class="ing-grid">
@@ -181,7 +239,7 @@
   <!-- 메뉴 -->
   <section class="sec">
     <div class="wrap">
-      <h2>점심부터 저녁까지,<br>메뉴가 손님을 부릅니다</h2>
+      <h2>점심부터 저녁까지,<br><em class="hl">메뉴가 손님</em>을 부릅니다</h2>
       <p class="lead">우동·국수·김밥·돈까스·덮밥까지 한 곳에서. 손님 폭이 넓어 시간대마다 찾는 사람이 다릅니다.</p>
       <div class="menu-pick">
         <figure><img src="img/eomuk-cut.webp" alt="어묵우동" width="700" height="512" loading="lazy"><figcaption>어묵우동</figcaption></figure>
@@ -200,7 +258,7 @@
   <!-- 손님 리뷰 -->
   <section class="sec review-sec">
     <div class="wrap">
-      <h2>손님이 먼저<br>알아봅니다</h2>
+      <h2>손님이 <em class="hl">먼저</em><br>알아봅니다</h2>
       <p class="lead">배달 앱과 지도 앱에 손님들이 직접 남긴 리뷰입니다. 옆으로 넘겨 보세요.</p>
     </div>
     <div class="reviews" aria-label="손님 리뷰 모음 (누르면 크게 보기)">
@@ -235,7 +293,7 @@
   <!-- 쉬운 운영 -->
   <section class="sec easy-sec">
     <div class="wrap">
-      <h2>처음 해도 손이<br>빨리 붙습니다</h2>
+      <h2>처음 해도 손이<br><em class="hl">빨리</em> 붙습니다</h2>
       <ol class="easy">
         <li><b>조리 5분 이내</b>재료가 원팩으로 와서 썰고 다듬는 일이 줄어듭니다.</li>
         <li><b>김밥 재료 전처리</b>뛰어난 품질의 원팩 제품으로 점주님의 손을 덜어 드립니다.</li>
@@ -248,7 +306,7 @@
   <!-- 본사 지원 -->
   <section class="sec support-sec">
     <div class="wrap">
-      <h2>가맹본부 설립 이후<br>가맹점 분쟁 0건</h2>
+      <h2>가맹본부 설립 이후<br>가맹점 분쟁 <em class="hl">0건</em></h2>
       <p class="lead">점주님의 목소리에 귀 기울이고, 함께 걷는 상생이 있었기에 가능했습니다.</p>
       <ul class="support">
         <li><b>디지털 소통 앱</b>수유리우동집 전용 앱으로 실시간 질문·답변, 매뉴얼 다운로드</li>
@@ -264,7 +322,7 @@
   <!-- 교육 -->
   <section class="sec">
     <div class="wrap">
-      <h2>교육은 10일,<br>본사와 직영점에서</h2>
+      <h2>교육은 <em class="hl">10일</em>,<br>본사와 직영점에서</h2>
       <div class="edu">
         <div>
           <figure class="reveal"><img src="img/edu-1.webp" alt="본사 교육장 조리 실습" width="1200" height="900" loading="lazy"></figure>
@@ -284,7 +342,7 @@
   <section class="sec voice-sec">
     <div class="wrap voice">
       <div>
-        <h2>"창업하길 잘했어요"</h2>
+        <h2>"창업하길 <em class="hl">잘했어요</em>"</h2>
         <p class="lead">서울 단골에서 부산 점주로. 화명역점 하재호·노정림 점주님의 이야기입니다.</p>
       </div>
       <button class="yt" type="button" data-id="5crUqDouCQc" aria-label="화명역점 점주 인터뷰 영상 재생">
@@ -298,30 +356,39 @@
   <section class="sec cost-sec">
     <div class="wrap cost">
       <div>
-        <h2>창업 비용</h2>
-        <p class="lead">13평 매장, 2025년 기준입니다.</p>
+        <p class="kicker">2025년 기준 · 13평</p>
+        <h2>창업 비용<br><em class="hl">3,500만 원~</em></h2>
+        <p class="lead">단위 만 원 · 부가세 별도입니다.</p>
         <p class="note">업종 변경은 3,200만 원~ (메인 간판 지원)</p>
       </div>
-      <table>
-        <thead><tr><th>구분</th><th>금액</th></tr></thead>
-        <tbody>
-          <tr><td>가맹비</td><td>500만 원</td></tr>
-          <tr><td>교육비</td><td>500만 원</td></tr>
-          <tr><td>보증금</td><td class="zero">0원</td></tr>
-          <tr><td>설비·광고물</td><td>500만 원~</td></tr>
-          <tr><td>포스</td><td class="zero">0원</td></tr>
-          <tr><td>주방·홀 집기</td><td>2,500만 원~</td></tr>
-          <tr><td>인테리어</td><td>실측 후 안내</td></tr>
-        </tbody>
-        <tfoot><tr><td>합계</td><td>3,500만 원~</td></tr></tfoot>
-      </table>
+      <div>
+        <table class="ctable">
+          <thead><tr><th>구분</th><th>금액</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td>가맹비</td><td>500만 원</td><td></td></tr>
+            <tr><td>교육비</td><td>500만 원</td><td></td></tr>
+            <tr><td>보증금</td><td class="zero">0원</td><td>–</td></tr>
+            <tr><td>인테리어</td><td>실측 후 확인</td><td>자체 시공 가능</td></tr>
+            <tr><td>실내외 광고물</td><td>500만 원~</td><td>기본 간판(5M) 포함</td></tr>
+            <tr><td>포스</td><td class="zero">0원</td><td>무상(약정기간 사용) 3년<br>키오스크 8만 원 / CCTV 2만 원</td></tr>
+            <tr><td>주방·홀 집기</td><td>2,500만 원~</td><td>필수 권장사항: 김밥시트기, 김밥절단기 (카드 할부 가능)</td></tr>
+          </tbody>
+          <tfoot><tr><td>합계</td><td colspan="2">3,500만 원~</td></tr></tfoot>
+        </table>
+        <ul class="cost-foot">
+          <li>인테리어 자체 시공 시 도면, 시방서, 매뉴얼 제공 및 현장 점검비 500만 원 (VAT 별도)</li>
+          <li>주방설비, 간판: 카드 할부 및 렌탈 가능</li>
+          <li>권장사항: 초음파세척기, 슬러시아, 야채절단기, 세절기 등</li>
+          <li>별도비용: 철거, 전기증설, 냉난방, 가스, 정화조, 화장실, 외부상하수도, 외장추가, 소방공사, 외부환풍, 어닝, 스프링클러 이설 및 헤드교체, 데크, 자동문, 초도비용, 탁자 등</li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <!-- 8단계 -->
   <section class="sec steps-sec">
     <div class="wrap">
-      <h2>상담부터 오픈까지 8단계</h2>
+      <h2>상담부터 오픈까지 <em class="hl">8단계</em></h2>
       <ol class="steps">
         <li><b>가맹 상담</b>예산·희망 지역·운영 방식을 정리합니다.</li>
         <li><b>상권 분석</b>본사와 함께 후보지를 보고 매장 위치를 정합니다.</li>
@@ -338,7 +405,7 @@
   <!-- 가맹점 찾기: 키 없는 지도(오픈스트리트맵) + 매장 121곳 (data/stores.json) -->
   <section class="sec find-sec" id="stores">
     <div class="wrap">
-      <h2>가까운 수유리우동집에서<br>먼저 맛보세요</h2>
+      <h2>가까운 수유리우동집에서<br><em class="hl">먼저 맛보세요</em></h2>
       <p class="lead">전국 <b class="store-count">121</b>개 매장. 상담 전에 직접 드셔 보시길 권합니다.</p>
       <div class="finder">
         <div class="map" id="map" role="region" aria-label="수유리우동집 매장 지도"></div>
@@ -354,7 +421,7 @@
   <section class="sec consult-sec" id="consult">
     <div class="wrap">
       <p class="eyebrow-serif">수제우동의 100년을 꿈꾸며</p>
-      <h2>왜 수유리우동집인가,<br>한눈에 보기</h2>
+      <h2>왜 <em class="hl">수유리우동집</em>인가,<br>한눈에 보기</h2>
       <table class="why">
         <thead><tr><th>가맹 계약 전 확인할 것</th><th>수유리우동집</th></tr></thead>
         <tbody>
@@ -369,8 +436,8 @@
         </tbody>
       </table>
       <div class="consult-cta">
-        <a href="#consult" class="btn primary js-kakao pulse" id="kakao-cta">카카오톡 상담하기</a>
-        <a href="tel:02-900-8805" class="btn line">02-900-8805 전화</a>
+        <a href="#consult" class="btn primary js-kakao pulse" id="kakao-cta"><svg class="ico" aria-hidden="true"><use href="#i-kakao"/></svg>카카오톡 상담하기</a>
+        <a href="tel:02-900-8805" class="btn line"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>02-900-8805 전화</a>
       </div>
       <p class="tiny consult-note">카카오톡 채팅방에서 희망 지역과 예산을 알려 주시면 담당자가 바로 답변드립니다.</p>
 
@@ -416,10 +483,10 @@
 <dialog class="lb" aria-label="리뷰 크게 보기"><img src="img/review/r01.webp" alt="손님 리뷰 크게 보기"></dialog>
 
 <div class="dock" aria-hidden="true">
-  <a href="tel:02-900-8805" class="btn line" tabindex="-1">전화</a>
-  <a href="#consult" class="btn primary js-kakao" tabindex="-1">카카오톡 상담하기</a>
+  <a href="tel:02-900-8805" class="btn line" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>전화</a>
+  <a href="#consult" class="btn primary js-kakao" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="#i-kakao"/></svg>카카오톡 상담하기</a>
 </div>
 
-<script src="js/main.js?v=20261126c" defer></script>
+<script src="js/main.js?v=20261202b" defer></script>
 </body>
 </html>
