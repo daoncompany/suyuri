@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261202k">
+<link rel="stylesheet" href="css/style.css?v=20261202n">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -103,7 +103,7 @@
         <div class="sale"><span>상계점</span><b>955,995,994원</b></div>
         <div class="sale"><span>창동점</span><b>928,493,979원</b></div>
         <div class="sale"><span>노원역점</span><b>742,196,448원</b></div>
-        <div class="sale avg"><span>전국 107개 지점 평균 매출액</span><b>000,000,000원</b></div><!-- TODO: 평균 매출액 실제 숫자 받으면 교체 -->
+        <div class="sale avg"><span>전국 107개 지점 평균 매출액</span><b>331,421,796원</b></div>
       </div>
       <p class="src">2025년 연매출 · 창업 사이트 공개 자료 기준 · 매장마다 <span class="nw">다를 수 있습니다</span></p>
     </div>
@@ -429,31 +429,53 @@
       </div>
       <p class="tiny consult-note">카카오톡 채팅방에서 희망 지역과 예산을 알려 주시면 담당자가 바로 답변드립니다.</p>
 
-      <!-- 상담 폼: 당분간 숨김 (카카오톡 상담으로 대체) -->
-      <form class="form" id="inquiry" novalidate hidden>
-        <label class="field">성함<input name="name" autocomplete="name" required></label>
-        <label class="field">연락처<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></label>
-        <label class="field">창업 희망 지역<input name="area" placeholder="예: 서울 노원구" required></label>
-        <fieldset class="field">
-          <legend>점포 보유</legend>
+      <!-- 상담 폼 -->
+      <form class="form" id="inquiry" novalidate>
+        <h3 class="full">창업 상담 신청</h3>
+        <fieldset class="field full">
+          <legend>1. 현재 어떤 창업을 준비하고 계신가요?</legend>
           <div class="seg">
-            <label><input type="radio" name="store" value="있음"><span>있음</span></label>
-            <label><input type="radio" name="store" value="없음" checked><span>없음</span></label>
+            <label><input type="radio" name="kind" value="신규 창업"><span>신규 창업</span></label>
+            <label><input type="radio" name="kind" value="업종 변경"><span>업종 변경</span></label>
+            <label><input type="radio" name="kind" value="추가 매장(다점포)"><span>추가 매장(다점포)</span></label>
+            <label><input type="radio" name="kind" value="아직 정하지 않음"><span>아직 정하지 않음</span></label>
           </div>
         </fieldset>
-        <label class="field">투자 가능 금액
-          <select name="budget" required>
-            <option value="">선택해 주세요</option>
-            <option>5,000만 원 미만</option>
-            <option>5,000만 원 ~ 1억 원</option>
-            <option>1억 원 이상</option>
-            <option>상담 후 결정</option>
-          </select>
-        </label>
-        <label class="field full">궁금한 점<textarea name="memo" rows="3" placeholder="자유롭게 적어 주세요"></textarea></label>
-        <label class="agree full"><input type="checkbox" name="agree" required> 개인정보 수집·이용에 동의합니다 <small>(성함·연락처·지역, 상담 목적, 상담 후 1년 보관)</small></label>
+        <fieldset class="field full">
+          <legend>2. 예상 창업 시기는 언제인가요?</legend>
+          <div class="seg">
+            <label><input type="radio" name="when" value="1개월 이내"><span>1개월 이내</span></label>
+            <label><input type="radio" name="when" value="3개월 이내"><span>3개월 이내</span></label>
+            <label><input type="radio" name="when" value="6개월 이내"><span>6개월 이내</span></label>
+            <label><input type="radio" name="when" value="6개월 이후"><span>6개월 이후</span></label>
+            <label><input type="radio" name="when" value="미정"><span>미정</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field full">
+          <legend>3. 창업 자금 준비 상황은 어떻게 되시나요?</legend>
+          <div class="seg">
+            <label><input type="radio" name="fund" value="3,000만 원 미만"><span>3,000만 원 미만</span></label>
+            <label><input type="radio" name="fund" value="3,000만~5,000만 원"><span>3,000만~5,000만 원</span></label>
+            <label><input type="radio" name="fund" value="5,000만~1억 원"><span>5,000만~1억 원</span></label>
+            <label><input type="radio" name="fund" value="1억 원 이상"><span>1억 원 이상</span></label>
+            <label><input type="radio" name="fund" value="준비 중"><span>준비 중</span></label>
+          </div>
+        </fieldset>
+        <label class="field full">4. 희망 창업 지역을 입력해 주세요.<input name="area" placeholder="예: 서울 노원구" required></label>
+        <fieldset class="field full">
+          <legend>5. 본사 담당자와 전화 상담이 가능한 시간대는 언제인가요?</legend>
+          <div class="seg">
+            <label><input type="radio" name="time" value="오전 (9~12시)"><span>오전 (9~12시)</span></label>
+            <label><input type="radio" name="time" value="오후 (12~18시)"><span>오후 (12~18시)</span></label>
+            <label><input type="radio" name="time" value="저녁 (18시 이후)"><span>저녁 (18시 이후)</span></label>
+            <label><input type="radio" name="time" value="언제든 가능"><span>언제든 가능</span></label>
+          </div>
+        </fieldset>
+        <label class="field">6. 성함을 입력해 주세요.<input name="name" autocomplete="name" required></label>
+        <label class="field">7. 연락 가능한 휴대전화 번호를 입력해 주세요.<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></label>
+        <label class="agree full"><input type="checkbox" name="agree" value="Y" required> 8. 개인정보 수집 및 이용에 동의합니다 <small>(성함·연락처·지역, 창업 상담 목적, 상담 후 1년 보관)</small></label>
         <p class="form-msg full" role="status" aria-live="polite"></p>
-        <button class="btn primary full" type="submit">카카오톡으로 상담 신청</button>
+        <button class="btn primary full" type="submit">상담 신청하기</button>
       </form>
     </div>
   </section>
@@ -475,6 +497,6 @@
   <a href="#consult" class="btn primary js-kakao" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="#i-kakao"/></svg>카카오톡 상담하기</a>
 </div>
 
-<script src="js/main.js?v=20261202k" defer></script>
+<script src="js/main.js?v=20261202n" defer></script>
 </body>
 </html>

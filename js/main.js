@@ -1,7 +1,7 @@
 // ── 설정: 카카오톡 채널 ID(_로 시작), 구글 시트 Apps Script 웹앱 주소 ──
 // 비밀값 아님(공개 주소). 비워 두면 해당 단계는 건너뜀.
 const KAKAO_CHANNEL = ''          // 예: '_AbCdE'
-const SHEET_URL = ''              // 예: 'https://script.google.com/macros/s/.../exec'
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwKMcg5OEoqX9Nl3CEJYRG9e0cwJYN8rIbV5kKrVtE1-7MpMx52msgqoVPflUwmE3rv/exec'
 
 const $ = (s, el = document) => el.querySelector(s)
 const $$ = (s, el = document) => [...el.querySelectorAll(s)]
@@ -201,35 +201,29 @@ addEventListener('load', layout)
 document.fonts.ready.then(layout)
 layout()
 
-// ── 상담 폼(지금은 숨김): 검사 → (시트 저장) → 내용 복사 → 카카오톡 채널 채팅 열기 ──
+// ── 상담 폼: 검사 → Apps Script 웹앱으로 보내 구글 시트 저장 + 알림 메일 ──
 const f = $('#inquiry'), msg = $('.form-msg', f)
 const say = (t, ok) => { msg.textContent = t; msg.className = 'form-msg full ' + (ok ? 'ok' : 'err') }
 f.addEventListener('submit', async e => {
   e.preventDefault()
   const d = Object.fromEntries(new FormData(f))
-  const bad = [['name', '성함'], ['phone', '연락처'], ['area', '창업 희망 지역'], ['budget', '투자 가능 금액']]
-    .filter(([k]) => !String(d[k] || '').trim())
-  $$('input,select', f).forEach(el => el.removeAttribute('aria-invalid'))
-  bad.forEach(([k]) => f.elements[k].setAttribute('aria-invalid', 'true'))
-  if (bad.length) { f.elements[bad[0][0]].focus(); return say(bad.map(b => b[1]).join(', ') + '을(를) 적어 주세요.') }
-  if (!/^[0-9\-\s]{9,14}$/.test(d.phone)) { f.elements.phone.focus(); return say('연락처를 숫자로 적어 주세요. 예: 010-1234-5678') }
-  if (!d.agree) { f.elements.agree.focus(); return say('개인정보 수집·이용에 동의해 주세요.') }
+  const need = [['kind', '창업 형태'], ['when', '창업 시기'], ['fund', '자금 준비 상황'], ['area', '희망 지역'], ['time', '통화 가능 시간대'], ['name', '성함'], ['phone', '휴대전화 번호']]
+  const bad = need.filter(([k]) => !String(d[k] || '').trim())
+  $$('input', f).forEach(el => el.removeAttribute('aria-invalid'))
+  bad.forEach(([k]) => [...f.querySelectorAll(`[name="${k}"]`)].forEach(el => el.setAttribute('aria-invalid', 'true')))
+  if (bad.length) { f.querySelector(`[name="${bad[0][0]}"]`).focus(); return say(bad.map(b => b[1]).join(', ') + '을(를) 알려 주세요.') }
+  if (!/^01[0-9][-\s]?\d{3,4}[-\s]?\d{4}$/.test(d.phone.trim())) { f.elements.phone.focus(); return say('휴대전화 번호를 확인해 주세요. 예: 010-1234-5678') }
+  if (!d.agree) { f.elements.agree.focus(); return say('개인정보 수집 및 이용에 동의해 주세요.') }
+  if (!SHEET_URL) return say('접수 준비 중입니다. 02-900-8805로 전화 주시면 바로 상담해 드립니다.')
 
-  const text = `[수유리우동집 창업 상담 신청]
-성함: ${d.name}
-연락처: ${d.phone}
-희망 지역: ${d.area}
-점포 보유: ${d.store}
-투자 가능 금액: ${d.budget}
-궁금한 점: ${d.memo || '-'}`
-
-  // 카카오톡 창은 사용자가 누른 직후에 열어야 막히지 않음 → 먼저 엶
-  const chat = KAKAO_CHANNEL ? window.open(`https://pf.kakao.com/${KAKAO_CHANNEL}/chat`, '_blank') : null
-  try { await navigator.clipboard.writeText(text) } catch { }
-  if (SHEET_URL) fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ ...d, page: location.href }) }).catch(() => { })
-
-  if (!KAKAO_CHANNEL) return say('접수 내용을 복사했어요. 카카오톡 채널 연결 전이라 02-900-8805로 전화 주세요.')
-  if (!chat) location.href = `https://pf.kakao.com/${KAKAO_CHANNEL}/chat`
-  say('신청 내용을 복사했어요. 열린 카카오톡 채팅방에 붙여넣고 보내 주세요.', true)
-  f.reset()
+  const btn = $('button[type=submit]', f)
+  btn.disabled = true; say('보내는 중입니다…', true)
+  try {
+    // ponytail: no-cors라 서버 응답은 못 읽음. 네트워크 실패만 잡아냄
+    await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ ...d, page: location.href }) })
+    say('상담 신청이 접수됐습니다. 담당자가 곧 연락드리겠습니다.', true)
+    f.reset()
+  } catch {
+    say('전송에 실패했습니다. 잠시 후 다시 시도하시거나 02-900-8805로 전화 주세요.')
+  } finally { btn.disabled = false }
 })
