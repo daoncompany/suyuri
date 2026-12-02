@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261202n">
+<link rel="stylesheet" href="css/style.css?v=20261202r">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -432,48 +432,49 @@
       <!-- 상담 폼 -->
       <form class="form" id="inquiry" novalidate>
         <h3 class="full">창업 상담 신청</h3>
-        <fieldset class="field full">
-          <legend>1. 현재 어떤 창업을 준비하고 계신가요?</legend>
+        <p class="form-note full"><span class="req" aria-hidden="true">*</span> 모든 항목은 필수입니다.</p>
+        <fieldset class="field full" aria-required="true">
+          <legend>1. 현재 어떤 창업을 준비하고 계신가요? <span class="req" aria-hidden="true">*</span></legend>
           <div class="seg">
-            <label><input type="radio" name="kind" value="신규 창업"><span>신규 창업</span></label>
+            <label><input type="radio" name="kind" required value="신규 창업"><span>신규 창업</span></label>
             <label><input type="radio" name="kind" value="업종 변경"><span>업종 변경</span></label>
             <label><input type="radio" name="kind" value="추가 매장(다점포)"><span>추가 매장(다점포)</span></label>
             <label><input type="radio" name="kind" value="아직 정하지 않음"><span>아직 정하지 않음</span></label>
           </div>
         </fieldset>
-        <fieldset class="field full">
-          <legend>2. 예상 창업 시기는 언제인가요?</legend>
+        <fieldset class="field full" aria-required="true">
+          <legend>2. 예상 창업 시기는 언제인가요? <span class="req" aria-hidden="true">*</span></legend>
           <div class="seg">
-            <label><input type="radio" name="when" value="1개월 이내"><span>1개월 이내</span></label>
+            <label><input type="radio" name="when" required value="1개월 이내"><span>1개월 이내</span></label>
             <label><input type="radio" name="when" value="3개월 이내"><span>3개월 이내</span></label>
             <label><input type="radio" name="when" value="6개월 이내"><span>6개월 이내</span></label>
             <label><input type="radio" name="when" value="6개월 이후"><span>6개월 이후</span></label>
             <label><input type="radio" name="when" value="미정"><span>미정</span></label>
           </div>
         </fieldset>
-        <fieldset class="field full">
-          <legend>3. 창업 자금 준비 상황은 어떻게 되시나요?</legend>
+        <fieldset class="field full" aria-required="true">
+          <legend>3. 창업 자금 준비 상황은 어떻게 되시나요? <span class="req" aria-hidden="true">*</span></legend>
           <div class="seg">
-            <label><input type="radio" name="fund" value="3,000만 원 미만"><span>3,000만 원 미만</span></label>
+            <label><input type="radio" name="fund" required value="3,000만 원 미만"><span>3,000만 원 미만</span></label>
             <label><input type="radio" name="fund" value="3,000만~5,000만 원"><span>3,000만~5,000만 원</span></label>
             <label><input type="radio" name="fund" value="5,000만~1억 원"><span>5,000만~1억 원</span></label>
             <label><input type="radio" name="fund" value="1억 원 이상"><span>1억 원 이상</span></label>
             <label><input type="radio" name="fund" value="준비 중"><span>준비 중</span></label>
           </div>
         </fieldset>
-        <label class="field full">4. 희망 창업 지역을 입력해 주세요.<input name="area" placeholder="예: 서울 노원구" required></label>
-        <fieldset class="field full">
-          <legend>5. 본사 담당자와 전화 상담이 가능한 시간대는 언제인가요?</legend>
+        <label class="field full"><span>4. 희망 창업 지역을 입력해 주세요. <span class="req" aria-hidden="true">*</span></span><input name="area" placeholder="예: 서울 노원구" required></label>
+        <fieldset class="field full" aria-required="true">
+          <legend>5. 본사 담당자와 전화 상담이 가능한 시간대는 언제인가요? <span class="req" aria-hidden="true">*</span></legend>
           <div class="seg">
-            <label><input type="radio" name="time" value="오전 (9~12시)"><span>오전 (9~12시)</span></label>
+            <label><input type="radio" name="time" required value="오전 (9~12시)"><span>오전 (9~12시)</span></label>
             <label><input type="radio" name="time" value="오후 (12~18시)"><span>오후 (12~18시)</span></label>
             <label><input type="radio" name="time" value="저녁 (18시 이후)"><span>저녁 (18시 이후)</span></label>
             <label><input type="radio" name="time" value="언제든 가능"><span>언제든 가능</span></label>
           </div>
         </fieldset>
-        <label class="field">6. 성함을 입력해 주세요.<input name="name" autocomplete="name" required></label>
-        <label class="field">7. 연락 가능한 휴대전화 번호를 입력해 주세요.<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></label>
-        <label class="agree full"><input type="checkbox" name="agree" value="Y" required> 8. 개인정보 수집 및 이용에 동의합니다 <small>(성함·연락처·지역, 창업 상담 목적, 상담 후 1년 보관)</small></label>
+        <label class="field"><span>6. 성함을 입력해 주세요. <span class="req" aria-hidden="true">*</span></span><input name="name" autocomplete="name" required></label>
+        <label class="field"><span>7. 연락 가능한 휴대전화 번호를 입력해 주세요. <span class="req" aria-hidden="true">*</span></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></label>
+        <label class="agree full"><input type="checkbox" name="agree" value="Y" required> 8. 개인정보 수집 및 이용에 동의합니다 <span class="req" aria-hidden="true">*</span> <small>(성함·연락처·지역, 창업 상담 목적, 상담 후 1년 보관)</small></label>
         <p class="form-msg full" role="status" aria-live="polite"></p>
         <button class="btn primary full" type="submit">상담 신청하기</button>
       </form>
@@ -497,6 +498,6 @@
   <a href="#consult" class="btn primary js-kakao" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="#i-kakao"/></svg>카카오톡 상담하기</a>
 </div>
 
-<script src="js/main.js?v=20261202n" defer></script>
+<script src="js/main.js?v=20261202r" defer></script>
 </body>
 </html>
