@@ -24,6 +24,8 @@ once($$('.stamp'), el => el.classList.add('in'))
 once($$('.count'), el => {
   const to = +el.dataset.to
   if (calm) return
+  // 최종 숫자(1,500) 폭으로 칸을 고정 → 세는 동안 '만 원'이 움직이지 않음
+  Object.assign(el.style, { display: 'inline-block', width: el.getBoundingClientRect().width + 'px', textAlign: 'right' })
   const t0 = performance.now()
   const tick = t => {
     const p = clamp((t - t0) / 1600)
