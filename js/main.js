@@ -18,6 +18,7 @@ const once = (els, fn, margin = '0px 0px -15% 0px') => {
 
 // 사진 열림
 once($$('.reveal'), el => el.classList.add('in'))
+once($$('.stamp'), el => el.classList.add('in'))
 
 // 프로모션 0 → 1,500
 once($$('.count'), el => {
