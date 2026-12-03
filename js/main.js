@@ -220,7 +220,7 @@ f.addEventListener('submit', async e => {
   btn.disabled = true; say('보내는 중입니다…', true)
   try {
     // 폼 형식(단순 요청)이라 Apps Script 응답(JSON)을 그대로 읽을 수 있음 → 저장 성공일 때만 성공 표시
-    const r = await fetch(SHEET_URL, { method: 'POST', body: new URLSearchParams({ ...d, page: location.href }) })
+    const r = await fetch(SHEET_URL, { method: 'POST', body: new URLSearchParams(d) })
     const res = await r.json()
     if (!res.ok) return say((res.message || '접수하지 못했습니다.') + ' 02-900-8805로 전화 주셔도 됩니다.')
     say('상담 신청이 접수됐습니다. 담당자가 곧 연락드리겠습니다.', true)
