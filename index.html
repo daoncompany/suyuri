@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261204a">
+<link rel="stylesheet" href="css/style.css?v=20261204b">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -434,7 +434,7 @@
   <!-- 창업문의 DB 양식: 간장색 바탕 + 메뉴 사진 -->
   <section class="db" id="apply" aria-labelledby="db-title">
     <div class="wrap">
-      <form class="db-form" id="inquiry" novalidate>
+      <form class="db-form" id="inquiry" method="post" novalidate>
         <h2 id="db-title">수유리우동집 <span class="nw">창업문의</span></h2>
         <div class="agree-box">
           <label class="agree"><input type="checkbox" name="agree" value="Y" required> 개인정보 수집 및 이용에 동의합니다.</label>
@@ -462,7 +462,7 @@
 <dialog class="lb" aria-label="리뷰 크게 보기"><img src="img/review/r01.webp" alt="손님 리뷰 크게 보기"></dialog>
 
 <!-- 하단 고정 DB 입력바 -->
-<form class="dock" id="dock-form" novalidate aria-label="빠른 창업문의">
+<form class="dock" id="dock-form" method="post" novalidate aria-label="빠른 창업문의">
   <a href="tel:02-900-8805" class="dock-tel"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>02.900.8805</a>
   <input name="name" autocomplete="name" placeholder="성함" aria-label="성함" required>
   <input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="연락처" aria-label="연락처" required>
@@ -490,6 +490,6 @@
   </div>
 </dialog>
 
-<script src="js/main.js?v=20261204a" defer></script>
+<script src="js/main.js?v=20261204b" defer></script>
 </body>
 </html>

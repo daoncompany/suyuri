@@ -1,6 +1,6 @@
 // ── 설정: 카카오톡 채널 ID(_로 시작), 구글 시트 Apps Script 웹앱 주소 ──
 // 비밀값 아님(공개 주소). 비워 두면 해당 단계는 건너뜀.
-const KAKAO_CHANNEL = ''          // 예: '_AbCdE'
+const KAKAO_CHANNEL = '_BpUqxb'   // 예: '_AbCdE'
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwKMcg5OEoqX9Nl3CEJYRG9e0cwJYN8rIbV5kKrVtE1-7MpMx52msgqoVPflUwmE3rv/exec'
 
 const $ = (s, el = document) => el.querySelector(s)
