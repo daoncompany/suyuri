@@ -303,6 +303,7 @@ tfoot td:last-child{color:var(--seal)}
 .row input,.dock input:not([type=checkbox]){width:100%;height:52px;border:1px solid transparent;border-radius:6px;background:#fff;padding:0 14px;font:400 16px var(--sans);color:var(--soy)}
 .row input:focus,.dock input:focus{outline:3px solid #FF6B5E99;border-color:var(--seal)}
 .db input[aria-invalid=true],.dock input[aria-invalid=true]{border-color:var(--seal);box-shadow:0 0 0 2px var(--seal)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none} /* 봇 거르는 함정 칸: 사람에게는 안 보임 */
 .form-msg{font-size:14.5px;font-weight:600;min-height:1.5em}
 .form-msg.err{color:#FF9A8F}
 .form-msg.ok{color:#B6E39A}

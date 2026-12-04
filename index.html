@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261204b">
+<link rel="stylesheet" href="css/style.css?v=20261204c">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -443,6 +443,7 @@
         <label class="row"><span>이름<i class="req" aria-hidden="true">*</i></span><input name="name" autocomplete="name" placeholder="이름을 입력해 주세요" required></label>
         <label class="row"><span>연락처<i class="req" aria-hidden="true">*</i></span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(-) 없이 숫자만 입력해 주세요" required></label>
         <label class="row"><span>창업희망지역<i class="req" aria-hidden="true">*</i></span><input name="area" placeholder="예: 서울 노원구" required></label>
+        <input name="memo_hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="form-msg" role="status" aria-live="polite"></p>
         <button class="btn primary" type="submit">신청하기</button>
       </form>
@@ -468,6 +469,7 @@
   <input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="연락처" aria-label="연락처" required>
   <input name="area" placeholder="희망지역" aria-label="희망지역" required>
   <span class="dock-agree"><label><input type="checkbox" name="agree" value="Y" required> 개인정보 수집 동의</label><button type="button" class="pv-open">[보기]</button></span>
+  <input name="memo_hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <button class="btn primary" type="submit">문의하기</button>
 </form>
 
@@ -490,6 +492,6 @@
   </div>
 </dialog>
 
-<script src="js/main.js?v=20261204b" defer></script>
+<script src="js/main.js?v=20261204c" defer></script>
 </body>
 </html>
