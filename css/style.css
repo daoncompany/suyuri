@@ -289,43 +289,51 @@ tfoot td{border-bottom:2px solid var(--soy);font-family:var(--serif);font-weight
 tfoot td:last-child{color:var(--seal)}
 .zero{color:var(--scallion);font-weight:700}
 
-/* 폼 */
-.form{display:grid;gap:18px;margin-top:var(--block);padding-top:var(--block);border-top:1px solid var(--line)}
-.form[hidden]{display:none}
-.field{display:grid;gap:6px;font-size:14.5px;font-weight:600;border:0}
-.field legend{margin-bottom:6px}
-.field input,.field select,.field textarea{width:100%;height:52px;border:1px solid var(--soy-60);border-radius:4px;background:#fff;padding:0 14px;font:400 16px var(--sans);color:var(--soy)}
-.field textarea{height:auto;padding:12px 14px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid #C4261D40;border-color:var(--seal)}
-.field input[aria-invalid=true],.field select[aria-invalid=true]{border-color:var(--seal)}
-.seg{display:flex;flex-wrap:wrap;gap:8px}
-.seg label{flex:1 1 auto;min-width:calc(50% - 4px);position:relative}
-.seg input{position:absolute;opacity:0;width:100%;height:100%;cursor:pointer}
-.seg span{display:grid;place-items:center;min-height:52px;padding:0 12px;text-align:center;border:1px solid var(--soy-60);border-radius:4px;font-weight:400;background:#fff}
-.seg input:checked+span{background:var(--soy);color:#fff;border-color:var(--soy)}
-.seg input:focus-visible+span{outline:3px solid #C4261D80}
-.seg input[aria-invalid=true]+span{border-color:var(--seal)}
-.form h3{font-size:24px}
-.form-note{font-size:14px;color:var(--soy-60);margin-top:-10px}
-.req{color:var(--seal);font-weight:800}
-.agree .req{margin-left:-4px}
-.agree{font-size:14.5px;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
-.agree input{width:20px;height:20px;margin-top:2px;accent-color:var(--soy)}
-.agree small{color:var(--soy-60);width:100%;padding-left:28px}
+/* 창업문의 DB 양식 (얌샘김밥 참고): 간장색 바탕, 모바일은 위·PC는 오른쪽 사선에 메뉴 사진 */
+.db{position:relative;overflow:hidden;background:var(--soy);color:#fff;padding:260px 0 var(--gap)}
+.db::before{content:"";position:absolute;left:0;right:0;top:0;height:240px;background:url(../img/menu-all.webp) center/cover;clip-path:polygon(0 0,100% 0,100% 78%,0 100%)}
+.db-form{position:relative;display:grid;gap:14px;max-width:520px}
+.db h2{color:#fff;margin-bottom:8px}
+.db .req{color:#FF6B5E;font-style:normal;margin-left:2px}
+.agree-box{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:16px 18px;border:1px solid #ffffff66;margin-bottom:8px}
+.agree{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}
+.agree input,.dock-agree input{width:20px;height:20px;flex:none;accent-color:var(--seal)}
+.pv-open{font:600 14px var(--sans);color:#fff;background:#ffffff26;border:0;border-radius:4px;padding:6px 12px;cursor:pointer}
+.row{display:grid;gap:6px;font-size:15px;font-weight:600}
+.row input,.dock input:not([type=checkbox]){width:100%;height:52px;border:1px solid transparent;border-radius:6px;background:#fff;padding:0 14px;font:400 16px var(--sans);color:var(--soy)}
+.row input:focus,.dock input:focus{outline:3px solid #FF6B5E99;border-color:var(--seal)}
+.db input[aria-invalid=true],.dock input[aria-invalid=true]{border-color:var(--seal);box-shadow:0 0 0 2px var(--seal)}
 .form-msg{font-size:14.5px;font-weight:600;min-height:1.5em}
-.form-msg.err{color:var(--seal)}
-.form-msg.ok{color:var(--scallion)}
-.form .btn{width:100%;height:58px;font-size:18px}
+.form-msg.err{color:#FF9A8F}
+.form-msg.ok{color:#B6E39A}
+.db .btn{height:62px;font-size:20px;font-weight:800;width:100%;max-width:340px}
+
+/* 개인정보 처리방침 창 */
+.pv{margin:auto;border:0;border-radius:10px;padding:0;width:min(640px,92vw);max-height:86vh;color:var(--soy);background:#fff}
+.pv::backdrop{background:rgba(20,12,6,.7)}
+.pv-in{padding:28px 24px;font-size:14px;line-height:1.7}
+.pv h3{font-size:17px;margin-bottom:14px}
+.pv h4{font-size:15px;margin:18px 0 6px}
+.pv p+p{margin-top:6px}
+.pv-sum{margin-top:16px!important;padding:12px 14px;background:var(--noodle);font-weight:600}
+.pv form{margin-top:20px;text-align:center}
+.pv .btn{height:46px;padding:0 40px;font-size:16px}
 
 /* 바닥글 */
 .ft{background:var(--broth);padding:48px 0 120px;font-size:13.5px;color:var(--soy-60);line-height:1.8}
 .ft-logo{height:24px;width:auto;margin-bottom:16px}
 .copy{font-size:12px;opacity:.7;margin-top:12px}
 
-/* 하단 고정 버튼 (모바일) */
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1.6fr;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:var(--noodle);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.7,.1,1)}
+/* 하단 고정 DB 입력바: 모바일 2줄(입력 3칸 / 동의·문의), 넓은 PC 한 줄 */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--soy);color:#fff;box-shadow:0 -4px 16px #0003;transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.7,.1,1)}
 .dock.on{transform:none}
-.dock .btn{height:50px;font-size:16px;padding:0}
+.dock input:not([type=checkbox]){height:40px;padding:0 10px;border-radius:4px}
+.dock-tel{display:none}
+.dock-agree{grid-column:1/3;display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
+.dock-agree label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.dock-agree input{width:18px;height:18px}
+.dock .pv-open{padding:4px 6px;font-size:12.5px;background:none;text-decoration:underline}
+.dock .btn{height:40px;padding:0;font-size:15px;font-weight:800;border-radius:4px}
 
 /* 매출 흐르는 카드 */
 .sale-flow{overflow:hidden;margin-top:28px}
@@ -435,11 +443,10 @@ tfoot td:last-child{color:var(--seal)}
   .cost{grid-template-columns:auto minmax(0,1fr);gap:var(--item) 56px;align-items:start}
   .cost h2 .hl{white-space:nowrap}
   table{margin-top:0}
-  .form{grid-template-columns:1fr 1fr;gap:22px 24px}
-  .form .full{grid-column:1/-1}
-  .form .btn{width:auto;justify-self:start;padding:0 48px}
-  .ft{padding-bottom:56px}
-  .dock{display:none}
+  .db{padding-top:330px}
+  .db::before{height:300px}
+  .agree{font-size:17px}
+  .row{font-size:18px}
   .vs b{font-size:30px}
   .vs .me b{font-size:34px}
   .multi-sum{font-size:22px}
@@ -460,6 +467,23 @@ tfoot td:last-child{color:var(--seal)}
   .easy{grid-template-columns:repeat(4,1fr);gap:32px}
   .steps{grid-template-columns:repeat(4,1fr)}
   .story-in{gap:var(--head)}
+  /* 창업문의: 왼쪽 양식 / 오른쪽 사선 메뉴 사진 */
+  .db{padding:var(--gap) 0}
+  .db::before{left:auto;width:auto;inset:0 0 0 calc(50% + 20px);height:auto;clip-path:polygon(140px 0,100% 0,100% 100%,0 100%)}
+  .db-form{max-width:540px;gap:18px}
+  .row{grid-template-columns:150px 1fr;align-items:center}
+  /* 고정바 한 줄 */
+  .dock{display:flex;justify-content:center;align-items:center;gap:10px;padding:14px 24px}
+  .dock input:not([type=checkbox]){width:170px;height:46px;font-size:16px}
+  .dock-agree{font-size:14.5px}
+  .dock-agree input{width:20px;height:20px}
+  .dock .pv-open{font-size:14px}
+  .dock .btn{width:150px;height:46px;font-size:17px}
+  .ft{padding-bottom:110px}
+}
+@media (min-width:1200px){
+  .dock-tel{display:flex;align-items:center;font:800 26px var(--sans);letter-spacing:-.02em;margin-right:12px;white-space:nowrap}
+  .dock-tel .ico{color:#FF6B5E}
 }
 
 @media (prefers-reduced-motion:reduce){

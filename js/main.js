@@ -173,8 +173,7 @@ const buildNoodle = () => {
 }
 
 // 스크롤에 따라 움직이는 것들
-const hero = $('.hero')
-const hd = $('.hd'), dock = $('.dock'), consult = $('#consult')
+const hd = $('.hd'), dock = $('.dock'), apply = $('#apply')
 const onScroll = () => {
   const vh = innerHeight
   hd.classList.toggle('on', scrollY > 10)
@@ -187,8 +186,10 @@ const onScroll = () => {
     npath.style.strokeDashoffset = nTotal - len
   }
 
-  // 하단 버튼: 첫 화면 지나면 올라오고, 마지막 상담 구간에서는 내려감
-  dock.classList.toggle('on', hero.getBoundingClientRect().bottom < 0 && consult.getBoundingClientRect().top > vh * .6)
+  // 하단 DB 입력바: 늘 떠 있고, 아래 창업문의 양식이 보이는 동안만 내려감
+  const show = apply.getBoundingClientRect().top > vh * .8
+  dock.classList.toggle('on', show)
+  dock.inert = !show
 
 }
 let ticking = false
@@ -201,31 +202,39 @@ addEventListener('load', layout)
 document.fonts.ready.then(layout)
 layout()
 
-// ── 상담 폼: 검사 → Apps Script 웹앱으로 보내 구글 시트 저장 + 알림 메일 ──
-const f = $('#inquiry'), msg = $('.form-msg', f)
-const say = (t, ok) => { msg.textContent = t; msg.className = 'form-msg full ' + (ok ? 'ok' : 'err') }
-f.addEventListener('submit', async e => {
-  e.preventDefault()
-  const d = Object.fromEntries(new FormData(f))
-  const need = [['kind', '창업 형태'], ['when', '창업 시기'], ['fund', '자금 준비 상황'], ['area', '희망 지역'], ['time', '통화 가능 시간대'], ['name', '성함'], ['phone', '휴대전화 번호']]
-  const bad = need.filter(([k]) => !String(d[k] || '').trim())
-  $$('input', f).forEach(el => el.removeAttribute('aria-invalid'))
-  bad.forEach(([k]) => [...f.querySelectorAll(`[name="${k}"]`)].forEach(el => el.setAttribute('aria-invalid', 'true')))
-  if (bad.length) { f.querySelector(`[name="${bad[0][0]}"]`).focus(); return say(bad.map(b => b[1]).join(', ') + '을(를) 알려 주세요.') }
-  if (!/^01[0-9][-\s]?\d{3,4}[-\s]?\d{4}$/.test(d.phone.trim())) { f.elements.phone.focus(); return say('휴대전화 번호를 확인해 주세요. 예: 010-1234-5678') }
-  if (!d.agree) { f.elements.agree.focus(); return say('개인정보 수집 및 이용에 동의해 주세요.') }
-  if (!SHEET_URL) return say('접수 준비 중입니다. 02-900-8805로 전화 주시면 바로 상담해 드립니다.')
+// ── 창업문의(아래 양식 + 하단 고정바): 검사 → Apps Script 웹앱으로 보내 구글 시트 저장 + 알림 메일 ──
+const pv = $('.pv')
+$$('.pv-open').forEach(b => b.addEventListener('click', () => pv.showModal()))
+pv.addEventListener('click', e => { if (e.target === pv) pv.close() }) // 바깥(어두운 곳) 누르면 닫힘
 
-  const btn = $('button[type=submit]', f)
-  btn.disabled = true; say('보내는 중입니다…', true)
-  try {
-    // 폼 형식(단순 요청)이라 Apps Script 응답(JSON)을 그대로 읽을 수 있음 → 저장 성공일 때만 성공 표시
-    const r = await fetch(SHEET_URL, { method: 'POST', body: new URLSearchParams(d) })
-    const res = await r.json()
-    if (!res.ok) return say((res.message || '접수하지 못했습니다.') + ' 02-900-8805로 전화 주셔도 됩니다.')
-    say('상담 신청이 접수됐습니다. 담당자가 곧 연락드리겠습니다.', true)
-    f.reset()
-  } catch {
-    say('전송에 실패했습니다. 잠시 후 다시 시도하시거나 02-900-8805로 전화 주세요.')
-  } finally { btn.disabled = false }
+$$('#inquiry, #dock-form').forEach(f => {
+  const msg = $('.form-msg', f)
+  // 고정바는 글자 칸이 없어 알림창으로
+  const say = (t, ok) => msg ? (msg.textContent = t, msg.className = 'form-msg ' + (ok ? 'ok' : 'err')) : alert(t)
+  f.addEventListener('submit', async e => {
+    e.preventDefault()
+    const d = Object.fromEntries(new FormData(f))
+    const need = [['name', '성함'], ['phone', '연락처'], ['area', '희망지역']]
+    const bad = need.filter(([k]) => !String(d[k] || '').trim())
+    $$('input', f).forEach(el => el.removeAttribute('aria-invalid'))
+    bad.forEach(([k]) => f.elements[k].setAttribute('aria-invalid', 'true'))
+    if (bad.length) { f.elements[bad[0][0]].focus(); return say(bad.map(b => b[1]).join(', ') + '을(를) 입력해 주세요.') }
+    if (!/^01[0-9][-\s]?\d{3,4}[-\s]?\d{4}$/.test(d.phone.trim())) { f.elements.phone.setAttribute('aria-invalid', 'true'); f.elements.phone.focus(); return say('연락처를 확인해 주세요. 예: 01012345678') }
+    if (!d.agree) { f.elements.agree.focus(); return say('개인정보 수집 및 이용에 동의해 주세요.') }
+    if (!SHEET_URL) return say('접수 준비 중입니다. 02-900-8805로 전화 주시면 바로 상담해 드립니다.')
+
+    const btn = $('button[type=submit]', f)
+    btn.disabled = true
+    if (msg) say('보내는 중입니다…', true)
+    try {
+      // 폼 형식(단순 요청)이라 Apps Script 응답(JSON)을 그대로 읽을 수 있음 → 저장 성공일 때만 성공 표시
+      const r = await fetch(SHEET_URL, { method: 'POST', body: new URLSearchParams(d) })
+      const res = await r.json()
+      if (!res.ok) return say((res.message || '접수하지 못했습니다.') + ' 02-900-8805로 전화 주셔도 됩니다.')
+      say('창업문의가 접수됐습니다. 담당자가 곧 연락드리겠습니다.', true)
+      f.reset()
+    } catch {
+      say('전송에 실패했습니다. 잠시 후 다시 시도하시거나 02-900-8805로 전화 주세요.')
+    } finally { btn.disabled = false }
+  })
 })

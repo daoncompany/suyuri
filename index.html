@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261202r">
+<link rel="stylesheet" href="css/style.css?v=20261204a">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -428,55 +428,23 @@
         <a href="tel:02-900-8805" class="btn line"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>02-900-8805</a>
       </div>
       <p class="tiny consult-note">카카오톡 채팅방에서 희망 지역과 예산을 알려 주시면 담당자가 바로 답변드립니다.</p>
+    </div>
+  </section>
 
-      <!-- 상담 폼 -->
-      <form class="form" id="inquiry" novalidate>
-        <h3 class="full">창업 상담 신청</h3>
-        <p class="form-note full"><span class="req" aria-hidden="true">*</span> 모든 항목은 필수입니다.</p>
-        <fieldset class="field full" aria-required="true">
-          <legend>1. 현재 어떤 창업을 준비하고 계신가요? <span class="req" aria-hidden="true">*</span></legend>
-          <div class="seg">
-            <label><input type="radio" name="kind" required value="신규 창업"><span>신규 창업</span></label>
-            <label><input type="radio" name="kind" value="업종 변경"><span>업종 변경</span></label>
-            <label><input type="radio" name="kind" value="추가 매장(다점포)"><span>추가 매장(다점포)</span></label>
-            <label><input type="radio" name="kind" value="아직 정하지 않음"><span>아직 정하지 않음</span></label>
-          </div>
-        </fieldset>
-        <fieldset class="field full" aria-required="true">
-          <legend>2. 예상 창업 시기는 언제인가요? <span class="req" aria-hidden="true">*</span></legend>
-          <div class="seg">
-            <label><input type="radio" name="when" required value="1개월 이내"><span>1개월 이내</span></label>
-            <label><input type="radio" name="when" value="3개월 이내"><span>3개월 이내</span></label>
-            <label><input type="radio" name="when" value="6개월 이내"><span>6개월 이내</span></label>
-            <label><input type="radio" name="when" value="6개월 이후"><span>6개월 이후</span></label>
-            <label><input type="radio" name="when" value="미정"><span>미정</span></label>
-          </div>
-        </fieldset>
-        <fieldset class="field full" aria-required="true">
-          <legend>3. 창업 자금 준비 상황은 어떻게 되시나요? <span class="req" aria-hidden="true">*</span></legend>
-          <div class="seg">
-            <label><input type="radio" name="fund" required value="3,000만 원 미만"><span>3,000만 원 미만</span></label>
-            <label><input type="radio" name="fund" value="3,000만~5,000만 원"><span>3,000만~5,000만 원</span></label>
-            <label><input type="radio" name="fund" value="5,000만~1억 원"><span>5,000만~1억 원</span></label>
-            <label><input type="radio" name="fund" value="1억 원 이상"><span>1억 원 이상</span></label>
-            <label><input type="radio" name="fund" value="준비 중"><span>준비 중</span></label>
-          </div>
-        </fieldset>
-        <label class="field full"><span>4. 희망 창업 지역을 입력해 주세요. <span class="req" aria-hidden="true">*</span></span><input name="area" placeholder="예: 서울 노원구" required></label>
-        <fieldset class="field full" aria-required="true">
-          <legend>5. 본사 담당자와 전화 상담이 가능한 시간대는 언제인가요? <span class="req" aria-hidden="true">*</span></legend>
-          <div class="seg">
-            <label><input type="radio" name="time" required value="오전 (9~12시)"><span>오전 (9~12시)</span></label>
-            <label><input type="radio" name="time" value="오후 (12~18시)"><span>오후 (12~18시)</span></label>
-            <label><input type="radio" name="time" value="저녁 (18시 이후)"><span>저녁 (18시 이후)</span></label>
-            <label><input type="radio" name="time" value="언제든 가능"><span>언제든 가능</span></label>
-          </div>
-        </fieldset>
-        <label class="field"><span>6. 성함을 입력해 주세요. <span class="req" aria-hidden="true">*</span></span><input name="name" autocomplete="name" required></label>
-        <label class="field"><span>7. 연락 가능한 휴대전화 번호를 입력해 주세요. <span class="req" aria-hidden="true">*</span></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></label>
-        <label class="agree full"><input type="checkbox" name="agree" value="Y" required> 8. 개인정보 수집 및 이용에 동의합니다 <span class="req" aria-hidden="true">*</span> <small>(성함·연락처·지역, 창업 상담 목적, 상담 후 1년 보관)</small></label>
-        <p class="form-msg full" role="status" aria-live="polite"></p>
-        <button class="btn primary full" type="submit">상담 신청하기</button>
+  <!-- 창업문의 DB 양식: 간장색 바탕 + 메뉴 사진 -->
+  <section class="db" id="apply" aria-labelledby="db-title">
+    <div class="wrap">
+      <form class="db-form" id="inquiry" novalidate>
+        <h2 id="db-title">수유리우동집 <span class="nw">창업문의</span></h2>
+        <div class="agree-box">
+          <label class="agree"><input type="checkbox" name="agree" value="Y" required> 개인정보 수집 및 이용에 동의합니다.</label>
+          <button type="button" class="pv-open">자세히 보기</button>
+        </div>
+        <label class="row"><span>이름<i class="req" aria-hidden="true">*</i></span><input name="name" autocomplete="name" placeholder="이름을 입력해 주세요" required></label>
+        <label class="row"><span>연락처<i class="req" aria-hidden="true">*</i></span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(-) 없이 숫자만 입력해 주세요" required></label>
+        <label class="row"><span>창업희망지역<i class="req" aria-hidden="true">*</i></span><input name="area" placeholder="예: 서울 노원구" required></label>
+        <p class="form-msg" role="status" aria-live="polite"></p>
+        <button class="btn primary" type="submit">신청하기</button>
       </form>
     </div>
   </section>
@@ -493,11 +461,35 @@
 
 <dialog class="lb" aria-label="리뷰 크게 보기"><img src="img/review/r01.webp" alt="손님 리뷰 크게 보기"></dialog>
 
-<div class="dock" aria-hidden="true">
-  <a href="tel:02-900-8805" class="btn line" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>전화</a>
-  <a href="#consult" class="btn primary js-kakao" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="#i-kakao"/></svg>카카오톡 상담하기</a>
-</div>
+<!-- 하단 고정 DB 입력바 -->
+<form class="dock" id="dock-form" novalidate aria-label="빠른 창업문의">
+  <a href="tel:02-900-8805" class="dock-tel"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>02.900.8805</a>
+  <input name="name" autocomplete="name" placeholder="성함" aria-label="성함" required>
+  <input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="연락처" aria-label="연락처" required>
+  <input name="area" placeholder="희망지역" aria-label="희망지역" required>
+  <span class="dock-agree"><label><input type="checkbox" name="agree" value="Y" required> 개인정보 수집 동의</label><button type="button" class="pv-open">[보기]</button></span>
+  <button class="btn primary" type="submit">문의하기</button>
+</form>
 
-<script src="js/main.js?v=20261202r" defer></script>
+<!-- 개인정보 처리방침 (자세히 보기) -->
+<dialog class="pv" aria-labelledby="pv-title">
+  <div class="pv-in">
+    <h3 id="pv-title">[개인정보 수집/이용에 대한 동의, 개인정보 취급/위탁에 대한 동의]</h3>
+    <h4>1. 개인 정보의 이용 목적</h4>
+    <p>- 여러분이 제공해주신 개인정보는 보다 정확한 서비스를 제공하기 위해 이용되며, 이용약관에 명시된 목적 이외에 다른 용도로 이용하거나 본인의 승낙 없이 제3자에게 개인정보를 제공하지 않습니다. 다만, 다음 각 사항에 해당하는 경우에는 예외로 제3자와 공유될 수 있습니다.</p>
+    <p>1) 관계법령에 의하여 수사상의 목적으로 관계기관으로부터 요구가 있을 경우<br>2) 기타 관계법령에서 정한 절차에 따른 요청이 있는 경우</p>
+    <p>개인정보를 새로이 제3자에게 제공하는 경우에는 제공받는 자, 제공목적 및 제공할 정보의 내용을 이메일 등을 통해 당사자에게 미리 고지하여 동의를 얻으며, 당사자의 동의 없이 어떠한 정보도 제공하지 않습니다.</p>
+    <h4>2. 개인정보 수집항목 및 방법</h4>
+    <p>수유리우동집은 창업문의 및 상담 안내를 위해 개인정보 일부를 제공받고 있습니다.</p>
+    <p>- 이름, 이메일, 연락처 : 공지사항 전달, 불만처리 등을 위한 원활한 의사소통 경로의 확보, 새로운 서비스 및 뉴스, 이벤트 정보 등의 안내<br>- 주소, 전화번호 : 문의자에 대한 데이터 정보의 확보<br>- 내용 : 신규 서비스 개발 및 맞춤 서비스 제공, 고객불만 접수 및 제품,서비스에 대한 클레임접수</p>
+    <h4>3. 개인 정보의 보유기간과 이용 기간</h4>
+    <p>수집된 일부 개인정보는 수유리우동집의 답변이 완료되기전까지 보유되며, 당사의 보다 정확한 서비스제공에 이용됩니다. 문의를 통해 접수된 내용에 대한 답변완료 또는 정보제공의 목적 달성 시에는 한 달이내 삭제처리됩니다.</p>
+    <p>주식회사 물과소금(수유리우동집)은 아래의 목적으로 개인정보를 수집 및 이용하며 개인정보를 안전하게 취급하는데 최선을 다합니다.</p>
+    <p class="pv-sum">수집항목 : 이름 · 연락처 · 이메일 | 수집목적 : 문의글 접수 및 상담 | 보유 기간 : 5년</p>
+    <form method="dialog"><button class="btn primary">닫기</button></form>
+  </div>
+</dialog>
+
+<script src="js/main.js?v=20261204a" defer></script>
 </body>
 </html>
