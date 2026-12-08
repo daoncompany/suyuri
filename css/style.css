@@ -221,6 +221,8 @@ main{position:relative;z-index:0}
 
 /* 점주 인터뷰 */
 .voice{display:grid;gap:var(--item)}
+.voice figcaption{margin-top:10px;color:var(--soy-60)}
+.voice figcaption b{display:block;color:var(--soy);font-size:18px;font-weight:800}
 .yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:6px;overflow:hidden;cursor:pointer;background:var(--soy)}
 .yt img{width:100%;height:100%;object-fit:cover}
 .yt-play{position:absolute;left:50%;top:50%;width:72px;height:50px;margin:-25px 0 0 -36px;border-radius:12px;background:var(--seal)}
@@ -428,7 +430,7 @@ tfoot td:last-child{color:var(--seal)}
   .easy li{border-top:2px solid var(--soy);border-bottom:0}
   .easy li::after{top:-2px;height:3px}
   .support{grid-template-columns:1fr 1fr;column-gap:56px}
-  .voice{grid-template-columns:1fr 1.4fr;gap:var(--block);align-items:center}
+  .voice{grid-template-columns:1fr 1fr;gap:var(--item)}
   .finder{grid-template-columns:1.5fr 1fr;gap:var(--item);align-items:start}
   .map{height:560px}
   .store-list{max-height:490px}
