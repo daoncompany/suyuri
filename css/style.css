@@ -470,6 +470,7 @@ tfoot td:last-child{color:var(--seal)}
   .easy{grid-template-columns:repeat(4,1fr);gap:32px}
   .steps{grid-template-columns:repeat(4,1fr)}
   .story-in{gap:var(--head)}
+  .story p{max-width:680px} /* "본사는 ~ 더합니다." 한 줄(약 650px) */
   /* 창업문의: 왼쪽 양식 / 오른쪽 사선 메뉴 사진 */
   .db{padding:var(--gap) 0}
   .db::before{left:auto;width:auto;inset:0 0 0 calc(50% + 20px);height:auto;clip-path:polygon(140px 0,100% 0,100% 100%,0 100%)}
