@@ -396,7 +396,7 @@ tfoot td:last-child{color:var(--seal)}
 @media (min-width:768px){
   :root{--gap:144px;--gut:40px;--head:56px;--block:80px;--item:32px}
   body{font-size:19px}
-  h2{font-size:81px;margin-bottom:16px}
+  h2{font-size:81px;margin-bottom:16px;margin-left:-.025em} /* 큰 굵은 글자 안쪽 여백만큼 당겨 본문 왼쪽 선과 맞춤 */
   h3{font-size:24px}
   .lead{font-size:18px}
   .kicker{font-size:24px}
